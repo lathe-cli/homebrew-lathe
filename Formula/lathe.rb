@@ -1,26 +1,26 @@
 class Lathe < Formula
   desc "Generate agent-friendly Cobra CLIs from API specs"
   homepage "https://github.com/lathe-cli/lathe"
-  version "0.7.0"
+  version "0.8.0"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/lathe-cli/lathe/releases/download/v#{version}/lathe_#{version}_darwin_arm64.tar.gz"
-      sha256 "df79393713b055dd6ca5a6d5047e7b2b82576961aedcc97182fbb0fe3d875e92"
+      sha256 "e3b708ee158de4fc13b90a5ca26a7672a2ac5c5203d15bc12cbded70e698fb38"
     else
       url "https://github.com/lathe-cli/lathe/releases/download/v#{version}/lathe_#{version}_darwin_amd64.tar.gz"
-      sha256 "05dddfa0a41ab05ad6eea988bcac764a0b87fc86fdc1c4f78bd891c321b59fbf"
+      sha256 "3c0f11c759c35173ebbc586c3cae3a2da418fc7a92e3553555682b5950169b38"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
       url "https://github.com/lathe-cli/lathe/releases/download/v#{version}/lathe_#{version}_linux_arm64.tar.gz"
-      sha256 "c5710826fa3a80f2955516212a633482d1e45158938873f1dad7887982c252a3"
+      sha256 "73e53e82cad59e0a8df5abe4b01dc6109cb5b71eb0d08467343c18715e537ffd"
     else
       url "https://github.com/lathe-cli/lathe/releases/download/v#{version}/lathe_#{version}_linux_amd64.tar.gz"
-      sha256 "6a91a86dc201fe53b3544978ce6b069e0e0f3bcf88ad31f237226eba7ab34a28"
+      sha256 "7b2549e280775a0ef77283f88fcd8b1384bf811746f96d40e7de69569ea757de"
     end
   end
 
