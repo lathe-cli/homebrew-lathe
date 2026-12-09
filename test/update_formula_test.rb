@@ -130,18 +130,24 @@ def test_validate_rejects_bad_formulas
     base = File.read(REAL_FORMULA)
 
     prerelease_formula = File.join(dir, "prerelease.rb")
-    File.write(prerelease_formula, base.sub('version "0.6.5"', 'version "0.7.0-rc.2"'))
+    prerelease_text = base.sub(/^([ \t]*version[ \t]+)"[^"]+"/, '\1"0.7.0-rc.2"')
+    assert(prerelease_text != base, "failed to mutate formula version to prerelease")
+    File.write(prerelease_formula, prerelease_text)
     _, stderr, status = run_updater(["--validate", "--formula", prerelease_formula])
     assert(!status.success?, "prerelease formula version should fail validation")
     assert(stderr.include?("stable SemVer"), "unexpected error: #{stderr}")
 
     hardcoded_formula = File.join(dir, "hardcoded.rb")
-    File.write(hardcoded_formula, base.sub('v#{version}/lathe_#{version}_darwin_arm64', 'v0.6.5/lathe_0.6.5_darwin_arm64'))
+    hardcoded_text = base.sub('v#{version}/lathe_#{version}_darwin_arm64', 'v0.6.5/lathe_0.6.5_darwin_arm64')
+    assert(hardcoded_text != base, "failed to mutate formula URL to hardcoded version")
+    File.write(hardcoded_formula, hardcoded_text)
     _, _, status = run_updater(["--validate", "--formula", hardcoded_formula])
     assert(!status.success?, "hardcoded URL version should fail validation")
 
     bad_sha_formula = File.join(dir, "bad_sha.rb")
-    File.write(bad_sha_formula, base.sub("acfd96aeb582040e567b97b5c98701785bb71c441bd68f70bda4e829c8a5f29f", "deadbeef"))
+    bad_sha_text = base.sub(/^([ \t]*sha256[ \t]+)"[0-9a-f]{64}"/, '\1"deadbeef"')
+    assert(bad_sha_text != base, "failed to mutate formula sha256")
+    File.write(bad_sha_formula, bad_sha_text)
     _, _, status = run_updater(["--validate", "--formula", bad_sha_formula])
     assert(!status.success?, "truncated sha256 should fail validation")
   end
@@ -170,7 +176,8 @@ def test_updater_with_stub_releases
     )
 
     formula_path = File.join(dir, "lathe.rb")
-    initial_formula = File.read(REAL_FORMULA).sub('version "0.6.5"', 'version "0.6.0"')
+    initial_formula = File.read(REAL_FORMULA).sub(/^([ \t]*version[ \t]+)"[^"]+"/, '\1"0.6.0"')
+    assert(initial_formula.include?('version "0.6.0"'), "failed to set stub initial formula version")
     File.write(formula_path, initial_formula)
 
     stdout, stderr, status = run_updater(["--formula", formula_path, "--version", "latest", "--dry-run"], stub_bin: stub_bin)
